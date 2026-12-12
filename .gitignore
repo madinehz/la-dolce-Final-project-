@@ -1,0 +1,31 @@
+# ===== Secrets: real environment files are never committed =====
+.env
+.env.*
+!.env.example
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===== Node / build output =====
+node_modules/
+dist/
+build/
+*.log
+
+# ===== Local database files =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== Editors / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
