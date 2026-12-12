@@ -22,4 +22,8 @@ Copy-Item .env.example .env   # then fill in DATABASE_URL and SECRET_KEY
 
 ## Frontend setup
 
-Coming on day 2.
+```powershell
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
