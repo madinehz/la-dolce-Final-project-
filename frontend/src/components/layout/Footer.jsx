@@ -52,6 +52,19 @@ export default function Footer() {
               </p>
             </address>
           </div>
+
+          {/* ========== Opening hours ========== */}
+          <div>
+            <FooterHeading>Opening Hours</FooterHeading>
+            <dl className="space-y-2.5 text-muted">
+              {restaurant.openingHours.map((row) => (
+                <div key={row.days} className="flex gap-2">
+                  <dt>{row.days}:</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
         {/* ========== Bottom bar ========== */}
