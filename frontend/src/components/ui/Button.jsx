@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
 const baseStyles =
@@ -17,8 +18,24 @@ const sizes = {
   lg: 'h-13 px-8 text-sm',
 }
 
-export default function Button({ variant = 'primary', size = 'md', fullWidth = false, className, children, ...props }) {
+export default function Button({ to, href, variant = 'primary', size = 'md', fullWidth = false, className, children, ...props }) {
   const classes = cn(baseStyles, variants[variant], sizes[size], fullWidth && 'w-full', className)
+
+  if (to) {
+    return (
+      <Link to={to} className={classes} {...props}>
+        {children}
+      </Link>
+    )
+  }
+
+  if (href) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {children}
+      </a>
+    )
+  }
 
   return (
     <button type="button" className={classes} {...props}>
