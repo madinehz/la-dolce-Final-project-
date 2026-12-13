@@ -6,7 +6,7 @@ export default function About() {
 
   return (
     <div className="pb-24">
-      <PageHeader eyebrow="Our Story" title="About La Dolce" subtitle="This page is built on day 4." />
+      <PageHeader eyebrow="Our Story" title="About La Dolce" subtitle="A family kitchen in Istanbul since 2014" />
     </div>
   )
 }
