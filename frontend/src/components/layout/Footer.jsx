@@ -1,7 +1,12 @@
+import { Link } from 'react-router-dom'
 import Container from '../ui/Container'
 import Logo from '../ui/Logo'
-import { legalLinks } from '../../data/navigation'
+import { footerLinks, legalLinks } from '../../data/navigation'
 import { restaurantInfo as restaurant } from '../../data/restaurantInfo'
+
+function FooterHeading({ children }) {
+  return <h2 className="mb-4 font-sans text-sm font-medium tracking-normal text-ink">{children}</h2>
+}
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -14,6 +19,38 @@ export default function Footer() {
           <div>
             <Logo />
             <p className="mt-4 text-muted">{restaurant.slogan}</p>
+          </div>
+
+          {/* ========== Quick links ========== */}
+          <nav aria-label="Footer navigation">
+            <FooterHeading>Quick Links</FooterHeading>
+            <ul className="space-y-2.5">
+              {footerLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="text-muted transition-colors hover:text-ink">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* ========== Contact ========== */}
+          <div>
+            <FooterHeading>Contact</FooterHeading>
+            <address className="space-y-2.5 text-muted not-italic">
+              <p>{restaurant.address.street}</p>
+              <p>
+                <a href={restaurant.phone.href} className="transition-colors hover:text-ink">
+                  {restaurant.phone.display}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${restaurant.email}`} className="transition-colors hover:text-ink">
+                  {restaurant.email}
+                </a>
+              </p>
+            </address>
           </div>
         </div>
 
