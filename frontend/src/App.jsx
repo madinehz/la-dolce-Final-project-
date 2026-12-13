@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
 import Menu from './pages/Menu/Menu'
@@ -11,14 +12,17 @@ import NotFound from './pages/NotFound/NotFound'
 export default function App() {
   return (
     <Routes>
-      <Route index element={<Home />} />
-      <Route path="about" element={<About />} />
-      <Route path="menu" element={<Menu />} />
-      <Route path="gallery" element={<Gallery />} />
-      <Route path="reviews" element={<Reviews />} />
-      <Route path="reservation" element={<Reservation />} />
-      <Route path="contact" element={<Contact />} />
-      <Route path="*" element={<NotFound />} />
+      {/* ========== Public website ========== */}
+      <Route element={<MainLayout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="menu" element={<Menu />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="reviews" element={<Reviews />} />
+        <Route path="reservation" element={<Reservation />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
     </Routes>
   )
 }
