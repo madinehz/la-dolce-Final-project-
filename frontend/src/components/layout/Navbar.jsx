@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import Container from '../ui/Container'
 import Button from '../ui/Button'
@@ -11,6 +11,7 @@ import { cn } from '../../utils/cn'
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   /* ---------- Shrink + border once the page scrolls ---------- */
   useEffect(() => {
@@ -20,11 +21,35 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  /* ---------- Close the mobile menu on page change ---------- */
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [pathname])
+
+  /* ---------- Lock scroll + close with Escape while menu is open ---------- */
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMenuOpen])
+
+  const isSolid = isScrolled || isMenuOpen
+
   return (
     <header
       className={cn(
         'sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500',
-        isScrolled ? 'border-line/60 bg-canvas shadow-[0_12px_30px_-14px_rgb(0_0_0/0.7)]' : 'border-transparent bg-canvas/0',
+        isSolid ? 'border-line/60 bg-canvas shadow-[0_12px_30px_-14px_rgb(0_0_0/0.7)]' : 'border-transparent bg-canvas/0',
       )}
     >
       <Container
