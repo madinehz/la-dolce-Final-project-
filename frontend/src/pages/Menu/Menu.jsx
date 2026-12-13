@@ -6,7 +6,7 @@ export default function Menu() {
 
   return (
     <div className="pb-24">
-      <PageHeader eyebrow="Our Menu" title="Menu" subtitle="This page is built on day 4." />
+      <PageHeader eyebrow="Our Menu" title="Menu" subtitle="A selection of dishes crafted with passion" />
     </div>
   )
 }

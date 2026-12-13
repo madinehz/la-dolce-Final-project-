@@ -6,7 +6,7 @@ export default function Reservation() {
 
   return (
     <div className="pb-24">
-      <PageHeader eyebrow="Reservation" title="Reserve a Table" subtitle="The booking form is built on day 5." />
+      <PageHeader eyebrow="Reservation" title="Reserve a Table" subtitle="Your table is waiting for you" />
     </div>
   )
 }
