@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import Container from '../ui/Container'
 import Button from '../ui/Button'
@@ -6,9 +7,27 @@ import { mainLinks } from '../../data/navigation'
 import { cn } from '../../utils/cn'
 
 export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  /* ---------- Shrink + border once the page scrolls ---------- */
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-canvas">
-      <Container size="wide" className="flex h-20 items-center justify-between">
+    <header
+      className={cn(
+        'sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500',
+        isScrolled ? 'border-line/60 bg-canvas shadow-[0_12px_30px_-14px_rgb(0_0_0/0.7)]' : 'border-transparent bg-canvas/0',
+      )}
+    >
+      <Container
+        size="wide"
+        className={cn('flex items-center justify-between transition-[height] duration-500', isScrolled ? 'h-16' : 'h-20')}
+      >
         <Logo />
 
         {/* ========== Desktop links ========== */}
