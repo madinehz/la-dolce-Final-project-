@@ -1,8 +1,21 @@
 import { NavLink } from 'react-router-dom'
-import { X } from 'lucide-react'
+import { CalendarDays, House, Images, Info, Mail, MapPin, Phone, Star, UtensilsCrossed, X } from 'lucide-react'
+import Button from '../ui/Button'
 import Logo from '../ui/Logo'
 import { mainLinks } from '../../data/navigation'
+import { restaurantInfo as restaurant } from '../../data/restaurantInfo'
 import { cn } from '../../utils/cn'
+
+// One icon per page
+const ICONS = {
+  '/': House,
+  '/about': Info,
+  '/menu': UtensilsCrossed,
+  '/gallery': Images,
+  '/reviews': Star,
+  '/reservation': CalendarDays,
+  '/contact': Mail,
+}
 
 // ========== Slide-in menu for phones & tablets ==========
 
@@ -35,25 +48,49 @@ export default function MobileMenu({ id, onClose }) {
         {/* ---------- Links ---------- */}
         <nav aria-label="Mobile navigation" className="flex-1">
           <ul className="space-y-1">
-            {mainLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-center gap-3 rounded-lg px-3 py-3 text-[0.95rem] transition-colors duration-200',
-                      isActive ? 'bg-accent/15 font-medium text-accent' : 'text-muted hover:bg-surface hover:text-ink',
-                    )
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
+            {mainLinks.map((link) => {
+              const Icon = ICONS[link.to]
+              return (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex items-center gap-3 rounded-lg px-3 py-3 text-[0.95rem] transition-colors duration-200',
+                        isActive ? 'bg-accent/15 font-medium text-accent' : 'text-muted hover:bg-surface hover:text-ink',
+                      )
+                    }
+                  >
+                    {Icon && <Icon className="size-[1.15rem] shrink-0" aria-hidden="true" />}
+                    <span>{link.label}</span>
+                  </NavLink>
+                </li>
+              )
+            })}
           </ul>
         </nav>
+
+        {/* ---------- Contact + reservation ---------- */}
+        <div className="mt-8 space-y-1 border-t border-line/70 pt-4">
+          <a
+            href={restaurant.phone.href}
+            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
+          >
+            <Phone className="size-[1.1rem] shrink-0" aria-hidden="true" />
+            {restaurant.phone.display}
+          </a>
+          <p className="flex items-start gap-3 px-3 py-2 text-sm text-muted">
+            <MapPin className="mt-0.5 size-[1.1rem] shrink-0" aria-hidden="true" />
+            {restaurant.address.full}
+          </p>
+          <div className="px-1 pt-3">
+            <Button to="/reservation" onClick={onClose} withArrow fullWidth>
+              Reserve a Table
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   )
