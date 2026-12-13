@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
 import Container from '../ui/Container'
 import Button from '../ui/Button'
 import Logo from '../ui/Logo'
+import MobileMenu from './MobileMenu'
 import { mainLinks } from '../../data/navigation'
 import { cn } from '../../utils/cn'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   /* ---------- Shrink + border once the page scrolls ---------- */
   useEffect(() => {
@@ -54,11 +57,26 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* ========== Reservation button ========== */}
-        <Button to="/reservation" size="sm" withArrow className="max-sm:hidden">
-          Reserve a Table
-        </Button>
+        {/* ========== CTA + mobile toggle ========== */}
+        <div className="flex items-center gap-2">
+          <Button to="/reservation" size="sm" withArrow className="max-sm:hidden">
+            Reserve a Table
+          </Button>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            className="-mr-2 flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-band lg:hidden"
+          >
+            {isMenuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+          </button>
+        </div>
       </Container>
+
+      {isMenuOpen && <MobileMenu id="mobile-menu" onClose={() => setIsMenuOpen(false)} />}
     </header>
   )
 }
