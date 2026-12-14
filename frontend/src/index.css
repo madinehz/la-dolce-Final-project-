@@ -134,9 +134,30 @@ body::after {
   @apply text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold;
 }
 
+/* ========== Scroll reveal animation ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1s ease-out,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+    .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   *,
