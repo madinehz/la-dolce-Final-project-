@@ -1,4 +1,5 @@
 import { restaurantInfo } from '../data/restaurantInfo'
+import { parseISODate } from './date'
 
 // ========== Price ==========
 
@@ -11,6 +12,16 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 
 export function formatPrice(value) {
   return priceFormatter.format(value)
+}
+
+// ========== Dates ==========
+
+export function formatShortDate(isoDate) {
+  return parseISODate(isoDate).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
 }
 
 // ========== Text ==========
