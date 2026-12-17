@@ -4,6 +4,7 @@ import SignatureDishes from './sections/SignatureDishes'
 import StorySection from './sections/StorySection'
 import FeaturedMenu from './sections/FeaturedMenu'
 import GalleryPreview from './sections/GalleryPreview'
+import ReviewsSlider from './sections/ReviewsSlider'
 
 export default function Home() {
   useDocumentTitle()
@@ -15,6 +16,7 @@ export default function Home() {
       <StorySection />
       <FeaturedMenu />
       <GalleryPreview />
+      <ReviewsSlider />
     </>
   )
 }
