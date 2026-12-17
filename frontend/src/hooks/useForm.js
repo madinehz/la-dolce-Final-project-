@@ -10,11 +10,19 @@ export function useForm({ initialValues, validate, onSubmit }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   /* ---------- Updating values ---------- */
-  function handleChange(event) {
-    const { name, value } = event.target
-    const nextValues = { ...values, [name]: value }
+  function setFieldValues(changes, { touch = [] } = {}) {
+    const nextValues = { ...values, ...changes }
     setValues(nextValues)
     setErrors(validate(nextValues))
+
+    if (touch.length > 0) {
+      setTouched((previous) => ({ ...previous, ...Object.fromEntries(touch.map((name) => [name, true])) }))
+    }
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target
+    setFieldValues({ [name]: value })
   }
 
   function handleBlur(event) {
@@ -65,6 +73,7 @@ export function useForm({ initialValues, validate, onSubmit }) {
     handleChange,
     handleBlur,
     handleSubmit,
+    setFieldValues,
     reset,
   }
 }
