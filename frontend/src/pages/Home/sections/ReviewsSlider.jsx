@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Avatar from '../../../components/reviews/Avatar'
 import StarRating from '../../../components/reviews/StarRating'
@@ -38,7 +39,7 @@ export default function ReviewsSlider() {
 
       {/* ========== Active review ========== */}
       <div className="flex items-center gap-4">
-        <ArrowButton direction="prev" onClick={() => showReview(-1)} />
+        <ArrowButton direction="prev" onClick={() => showReview(-1)} className="max-sm:hidden" />
 
         <figure
           key={review.id}
@@ -55,8 +56,37 @@ export default function ReviewsSlider() {
           </div>
         </figure>
 
-        <ArrowButton direction="next" onClick={() => showReview(1)} />
+        <ArrowButton direction="next" onClick={() => showReview(1)} className="max-sm:hidden" />
       </div>
+
+      {/* ========== Dots + mobile arrows + link ========== */}
+      <div className="mt-8 flex items-center justify-center gap-2">
+        <ArrowButton direction="prev" onClick={() => showReview(-1)} className="sm:hidden" />
+        {reviews.map((item, index) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Show review ${index + 1}`}
+            aria-current={index === activeIndex}
+            className="flex size-6 items-center justify-center"
+          >
+            <span
+              className={cn(
+                'h-1.5 rounded-full transition-all duration-500',
+                index === activeIndex ? 'w-5 bg-accent' : 'w-1.5 bg-line',
+              )}
+            />
+          </button>
+        ))}
+        <ArrowButton direction="next" onClick={() => showReview(1)} className="sm:hidden" />
+      </div>
+
+      <p className="mt-6 text-center">
+        <Link to="/reviews" className="text-sm text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+          Read all reviews
+        </Link>
+      </p>
     </Section>
   )
 }
