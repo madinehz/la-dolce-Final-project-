@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import CategoryFilter from '../../components/ui/CategoryFilter'
 import Container from '../../components/ui/Container'
 import MenuGrid from '../../components/menu/MenuGrid'
@@ -11,6 +11,22 @@ export default function Menu() {
   useDocumentTitle('Menu')
 
   const { activeCategory, setActiveCategory, filteredItems } = useCategoryFilter(menuData)
+  const listTopRef = useRef(null)
+
+  /* ---------- A new category starts from its first dish ---------- */
+  // The filter bar is sticky, so it can be clicked far down the page.
+  // If the list is already scrolled past the filter's own place, scroll back to the top of the list.
+  function handleCategoryChange(categoryId) {
+    setActiveCategory(categoryId)
+    const anchor = listTopRef.current
+    if (!anchor) return
+    const navbarHeight = 64 // sticky navbar height once the page is scrolled (h-16)
+    const top = anchor.getBoundingClientRect().top + window.scrollY - navbarHeight
+    if (window.scrollY > top + 1) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
+    }
+  }
 
   /* ---------- Group visible dishes under their category ---------- */
   const menuSections = useMemo(
@@ -30,13 +46,14 @@ export default function Menu() {
       <PageHeader title="Our Menu" subtitle="A selection of dishes crafted with passion" />
 
       {/* ========== Sticky category filter ========== */}
+      <div ref={listTopRef} aria-hidden="true" />
       <div className="sticky top-16 z-30 border-b border-line/60 bg-canvas/95 py-3">
         <Container>
           <CategoryFilter
             label="Filter menu by category"
             categories={menuCategories}
             activeCategory={activeCategory}
-            onChange={setActiveCategory}
+            onChange={handleCategoryChange}
           />
         </Container>
       </div>
