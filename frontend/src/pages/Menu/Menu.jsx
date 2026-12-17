@@ -3,6 +3,7 @@ import CategoryFilter from '../../components/ui/CategoryFilter'
 import Container from '../../components/ui/Container'
 import MenuGrid from '../../components/menu/MenuGrid'
 import PageHeader from '../../components/shared/PageHeader'
+import ReservationCTA from '../../components/shared/ReservationCTA'
 import { ALL_CATEGORY, useCategoryFilter } from '../../hooks/useCategoryFilter'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { menuCategories, menuData } from '../../data/menuData'
@@ -77,7 +78,13 @@ export default function Menu() {
             </section>
           ))}
         </div>
+
+        <p className="mt-16 text-center text-xs text-muted">
+          Please let our team know about any allergies or dietary requirements. All prices include VAT.
+        </p>
       </Container>
+
+      <ReservationCTA eyebrow="Hungry already?" text="Save your table and let us take care of the rest." />
     </>
   )
 }
