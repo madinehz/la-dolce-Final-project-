@@ -1,4 +1,4 @@
-import { Lamp, Leaf, Users, UtensilsCrossed } from 'lucide-react'
+import { Leaf, UtensilsCrossed, Users, Wine } from 'lucide-react'
 import Reveal from '../../../components/ui/Reveal'
 import Section from '../../../components/ui/Section'
 import SectionTitle from '../../../components/ui/SectionTitle'
@@ -7,7 +7,7 @@ import { philosophyValues } from '../../../data/aboutData'
 const icons = {
   leaf: Leaf,
   utensils: UtensilsCrossed,
-  lamp: Lamp,
+  wine: Wine,
   users: Users,
 }
 

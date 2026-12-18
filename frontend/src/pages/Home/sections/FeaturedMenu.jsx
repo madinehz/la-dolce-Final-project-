@@ -4,15 +4,20 @@ import ImageCard from '../../../components/ui/ImageCard'
 import Reveal from '../../../components/ui/Reveal'
 import Section from '../../../components/ui/Section'
 import SectionTitle from '../../../components/ui/SectionTitle'
+import StatusMessage from '../../../components/ui/StatusMessage'
 import MenuGrid from '../../../components/menu/MenuGrid'
+import { useAsyncData } from '../../../hooks/useAsyncData'
 import { useCategoryFilter } from '../../../hooks/useCategoryFilter'
-import { menuCategories, menuData } from '../../../data/menuData'
+import { getMenuCategories, getMenuItems } from '../../../services/menuService'
 import { images } from '../../../data/images'
 
 const PREVIEW_LIMIT = 6
 
 export default function FeaturedMenu() {
-  const { activeCategory, setActiveCategory, filteredItems } = useCategoryFilter(menuData)
+  const { data: items, isLoading, error } = useAsyncData(getMenuItems)
+  const { data: categories } = useAsyncData(getMenuCategories)
+  const { activeCategory, setActiveCategory, filteredItems } = useCategoryFilter(items)
+
   const previewItems = filteredItems.slice(0, PREVIEW_LIMIT)
 
   return (
@@ -22,16 +27,19 @@ export default function FeaturedMenu() {
       </Reveal>
 
       {/* ========== Category filter ========== */}
-      <CategoryFilter
-        label="Filter menu by category"
-        categories={menuCategories}
-        activeCategory={activeCategory}
-        onChange={setActiveCategory}
-        className="mt-8"
-      />
+      {categories && (
+        <CategoryFilter
+          label="Filter menu by category"
+          categories={categories}
+          activeCategory={activeCategory}
+          onChange={setActiveCategory}
+          className="mt-8"
+        />
+      )}
 
       {/* ========== Dishes ========== */}
-      <MenuGrid key={activeCategory} items={previewItems} className="mt-10" />
+      <StatusMessage isLoading={isLoading} error={error} isEmpty={items && previewItems.length === 0} />
+      {previewItems.length > 0 && <MenuGrid key={activeCategory} items={previewItems} className="mt-10" />}
 
       {/* ========== Full menu banner ========== */}
       <Reveal className="mt-14 grid overflow-hidden rounded-3xl bg-band md:grid-cols-2">

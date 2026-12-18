@@ -359,7 +359,7 @@ export const menuData = [
     name: 'Elderflower Cooler',
     description: 'Elderflower, cucumber, fresh mint and sparkling water.',
     price: 8,
-    image: images.cooler,
+    image: images.cocktail,
     isSignature: false,
   },
   {

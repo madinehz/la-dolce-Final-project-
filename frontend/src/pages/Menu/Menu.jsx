@@ -1,22 +1,26 @@
 import { useMemo, useRef } from 'react'
 import CategoryFilter from '../../components/ui/CategoryFilter'
 import Container from '../../components/ui/Container'
+import StatusMessage from '../../components/ui/StatusMessage'
 import MenuGrid from '../../components/menu/MenuGrid'
 import PageHeader from '../../components/shared/PageHeader'
 import ReservationCTA from '../../components/shared/ReservationCTA'
+import { useAsyncData } from '../../hooks/useAsyncData'
 import { ALL_CATEGORY, useCategoryFilter } from '../../hooks/useCategoryFilter'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { menuCategories, menuData } from '../../data/menuData'
+import { getMenuCategories, getMenuItems } from '../../services/menuService'
 
 export default function Menu() {
   useDocumentTitle('Menu')
 
-  const { activeCategory, setActiveCategory, filteredItems } = useCategoryFilter(menuData)
+  const { data: items, isLoading, error } = useAsyncData(getMenuItems)
+  const { data: categories } = useAsyncData(getMenuCategories)
+  const { activeCategory, setActiveCategory, filteredItems } = useCategoryFilter(items)
   const listTopRef = useRef(null)
 
   /* ---------- A new category starts from its first dish ---------- */
-  // The filter bar is sticky, so it can be clicked far down the page.
-  // If the list is already scrolled past the filter's own place, scroll back to the top of the list.
+  // The filter bar is sticky, so it can be clicked far down the page. If the list is already
+  // scrolled past the filter's own place, scroll back so the chosen category is seen from the top.
   function handleCategoryChange(categoryId) {
     setActiveCategory(categoryId)
     const anchor = listTopRef.current
@@ -30,17 +34,17 @@ export default function Menu() {
   }
 
   /* ---------- Group visible dishes under their category ---------- */
-  const menuSections = useMemo(
-    () =>
-      menuCategories
-        .filter((category) => activeCategory === ALL_CATEGORY || category.id === activeCategory)
-        .map((category) => ({
-          ...category,
-          items: filteredItems.filter((item) => item.category === category.id),
-        }))
-        .filter((section) => section.items.length > 0),
-    [filteredItems, activeCategory],
-  )
+  const menuSections = useMemo(() => {
+    if (!categories) return []
+
+    return categories
+      .filter((category) => activeCategory === ALL_CATEGORY || category.id === activeCategory)
+      .map((category) => ({
+        ...category,
+        items: filteredItems.filter((item) => item.category === category.id),
+      }))
+      .filter((section) => section.items.length > 0)
+  }, [categories, filteredItems, activeCategory])
 
   return (
     <>
@@ -48,19 +52,23 @@ export default function Menu() {
 
       {/* ========== Sticky category filter ========== */}
       <div ref={listTopRef} aria-hidden="true" />
-      <div className="sticky top-16 z-30 border-b border-line/60 bg-canvas/95 py-3">
-        <Container>
-          <CategoryFilter
-            label="Filter menu by category"
-            categories={menuCategories}
-            activeCategory={activeCategory}
-            onChange={handleCategoryChange}
-          />
-        </Container>
-      </div>
+      {categories && (
+        <div className="sticky top-16 z-30 border-b border-line/60 bg-canvas/95 py-3">
+          <Container>
+            <CategoryFilter
+              label="Filter menu by category"
+              categories={categories}
+              activeCategory={activeCategory}
+              onChange={handleCategoryChange}
+            />
+          </Container>
+        </div>
+      )}
 
       {/* ========== Menu sections ========== */}
       <Container className="pt-12 pb-20 md:pt-16 md:pb-28">
+        <StatusMessage isLoading={isLoading} error={error} isEmpty={items && menuSections.length === 0} />
+
         <div key={activeCategory} className="space-y-16 md:space-y-20">
           {menuSections.map((section) => (
             <section key={section.id} aria-labelledby={`menu-${section.id}`}>
@@ -79,9 +87,11 @@ export default function Menu() {
           ))}
         </div>
 
-        <p className="mt-16 text-center text-xs text-muted">
-          Please let our team know about any allergies or dietary requirements. All prices include VAT.
-        </p>
+        {menuSections.length > 0 && (
+          <p className="mt-16 text-center text-xs text-muted">
+            Please let our team know about any allergies or dietary requirements. All prices include VAT.
+          </p>
+        )}
       </Container>
 
       <ReservationCTA eyebrow="Hungry already?" text="Save your table and let us take care of the rest." />

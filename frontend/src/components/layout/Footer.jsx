@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom'
 import Container from '../ui/Container'
 import Logo from '../ui/Logo'
 import { footerLinks, legalLinks } from '../../data/navigation'
-import { restaurantInfo as restaurant } from '../../data/restaurantInfo'
+import { useRestaurant } from '../../context/RestaurantContext'
 
 function FooterHeading({ children }) {
   return <h2 className="mb-4 font-sans text-sm font-medium tracking-normal text-ink">{children}</h2>
 }
 
 export default function Footer() {
+  const restaurant = useRestaurant()
   const year = new Date().getFullYear()
 
   return (

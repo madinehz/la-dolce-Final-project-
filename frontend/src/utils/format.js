@@ -16,6 +16,15 @@ export function formatPrice(value) {
 
 // ========== Dates ==========
 
+export function formatLongDate(isoDate) {
+  return parseISODate(isoDate).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}
+
 export function formatShortDate(isoDate) {
   return parseISODate(isoDate).toLocaleDateString('en-US', {
     month: 'short',

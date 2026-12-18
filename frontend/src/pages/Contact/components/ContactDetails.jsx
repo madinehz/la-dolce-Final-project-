@@ -1,9 +1,10 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
-import { restaurantInfo as restaurant } from '../../../data/restaurantInfo'
+import { useRestaurant } from '../../../context/RestaurantContext'
 
 const iconStyles = 'mt-0.5 size-5 shrink-0 text-ink'
 
 export default function ContactDetails() {
+  const restaurant = useRestaurant()
   return (
     <address className="space-y-6 text-lg text-ink not-italic">
       {/* ---------- Address ---------- */}

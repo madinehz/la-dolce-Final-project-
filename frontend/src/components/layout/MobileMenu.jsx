@@ -3,10 +3,10 @@ import { CalendarDays, House, Images, Info, Mail, MapPin, Phone, Star, UtensilsC
 import Button from '../ui/Button'
 import Logo from '../ui/Logo'
 import { mainLinks } from '../../data/navigation'
-import { restaurantInfo as restaurant } from '../../data/restaurantInfo'
+import { useRestaurant } from '../../context/RestaurantContext'
 import { cn } from '../../utils/cn'
 
-// One icon per page
+// One icon per page (same style as the admin panel's menu)
 const ICONS = {
   '/': House,
   '/about': Info,
@@ -18,8 +18,12 @@ const ICONS = {
 }
 
 // ========== Slide-in menu for phones & tablets ==========
+// A panel from the right over a dark backdrop. Tapping the backdrop, the X or a link closes it;
+// Escape and the scroll lock are handled by the Navbar.
 
 export default function MobileMenu({ id, onClose }) {
+  const restaurant = useRestaurant()
+
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
       <div className="absolute inset-0 animate-fade-in bg-black/60" onClick={onClose} aria-hidden="true" />

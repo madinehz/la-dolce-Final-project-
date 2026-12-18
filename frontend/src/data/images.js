@@ -37,7 +37,7 @@ export const images = {
   gelato: unsplash('photo-1563805042-7684c019e1cb'),
   chocolateTorte: unsplash('photo-1578985545062-69928b1d9587'),
 
-  /* ---------- Coffee & drinks (alcohol-free) ---------- */
+  /* ---------- Coffee & drinks ---------- */
   espresso: unsplash('photo-1510591509098-f4fdc6d0ff04'),
   cappuccino: unsplash('photo-1572442388796-11668a67e53d'),
   latte: unsplash('photo-1541167760496-1628856ab772'),
@@ -50,7 +50,8 @@ export const images = {
   icedTea: unsplash('photo-1556679343-c7306c1976bc'),
   lemonade: unsplash('photo-1437418747212-8d9709afab22'),
   mojito: unsplash('photo-1513558161293-cdaf765ed2fd'),
-  cooler: unsplash('photo-1551024709-8f23befc6f87'),
+  wine: unsplash('photo-1510812431401-41d2bd2722f3'),
+  cocktail: unsplash('photo-1551024709-8f23befc6f87'),
 
   /* ---------- Restaurant & people ---------- */
   diningRoom: unsplash('photo-1517248135467-4c7edcad34c4', 1400),
@@ -58,6 +59,7 @@ export const images = {
   terrace: unsplash('photo-1559339352-11d035aa65de', 1400),
   fineDining: unsplash('photo-1414235077428-338989a2e8c0', 1400),
   tableSetting: unsplash('photo-1424847651672-bf20a4b0982b'),
+  bar: unsplash('photo-1514362545857-3bc16c4c7d1b'),
   guestsDining: unsplash('photo-1528605248644-14dd04022da1'),
   chef: unsplash('photo-1577219491135-ce391730fb2c'),
   chefCooking: unsplash('photo-1556910103-1c02745aae4d'),

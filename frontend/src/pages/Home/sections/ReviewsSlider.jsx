@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Avatar from '../../../components/reviews/Avatar'
 import StarRating from '../../../components/reviews/StarRating'
 import Section from '../../../components/ui/Section'
-import { reviewsData as reviews } from '../../../data/reviewsData'
+import { useAsyncData } from '../../../hooks/useAsyncData'
+import { getReviews } from '../../../services/reviewService'
 import { cn } from '../../../utils/cn'
 
 function ArrowButton({ direction, onClick, className }) {
@@ -26,7 +27,10 @@ function ArrowButton({ direction, onClick, className }) {
 }
 
 export default function ReviewsSlider() {
+  const { data: reviews } = useAsyncData(getReviews)
   const [activeIndex, setActiveIndex] = useState(0)
+
+  if (!reviews?.length) return null
 
   const review = reviews[activeIndex]
   const showReview = (step) => setActiveIndex((index) => (index + step + reviews.length) % reviews.length)

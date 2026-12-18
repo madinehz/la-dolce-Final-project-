@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { restaurantInfo as restaurant } from '../../data/restaurantInfo'
+import { useRestaurant } from '../../context/RestaurantContext'
 import { cn } from '../../utils/cn'
 
 export default function Logo({ className, onClick }) {
+  const restaurant = useRestaurant()
   return (
     <Link
       to="/"

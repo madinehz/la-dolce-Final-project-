@@ -8,7 +8,7 @@ import BotanicalAccent from '../ui/BotanicalAccent'
 export default function ReservationCTA({
   eyebrow = 'Ready for an unforgettable experience?',
   title = 'Reserve a Table',
-  text = 'Book your table today and enjoy a memorable evening of good food and good company.',
+  text = 'Book your table today and enjoy a memorable evening of food, wine and good company.',
 }) {
   return (
     <section aria-labelledby="reservation-cta-title" className="band-shadow relative overflow-hidden bg-band bg-[radial-gradient(ellipse_60%_80%_at_50%_50%,rgb(255_240_210/0.05),transparent_70%)] py-16 md:py-20">

@@ -23,7 +23,7 @@ export const philosophyValues = [
   },
   {
     id: 'atmosphere',
-    icon: 'lamp',
+    icon: 'wine',
     title: 'Warm Atmosphere',
     text: 'A calm, elegant room designed for long conversations.',
   },
@@ -53,10 +53,10 @@ export const atmosphereHighlights = [
     image: images.diningRoomWarm,
   },
   {
-    id: 'coffee-bar',
-    title: 'The Coffee Bar',
-    text: 'House-roasted espresso, fresh juices and desserts made in our kitchen.',
-    image: images.espresso,
+    id: 'bar',
+    title: 'The Bar',
+    text: 'Classic aperitivi and a carefully chosen Italian wine list.',
+    image: images.bar,
   },
   {
     id: 'private-dining',

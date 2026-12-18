@@ -32,7 +32,7 @@ export const reviewsData = [
     id: 'review-4',
     name: 'James R.',
     rating: 4,
-    text: 'Beautiful room and genuinely friendly staff. The truffle pasta alone is worth the visit.',
+    text: 'Beautiful room and a thoughtful wine list. The truffle pasta alone is worth the visit.',
     date: '2026-09-30',
     avatar: images.avatarJames,
   },

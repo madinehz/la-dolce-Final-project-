@@ -70,6 +70,11 @@
   ::selection {
     @apply bg-accent text-on-accent;
   }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
 }
 
 /* ========== Shadows & lighting (moody dark-green look) ========== */
@@ -108,6 +113,11 @@ body::after {
     transparent calc(100% - 9rem),
     rgb(0 0 0 / 0.38) 100%
   );
+}
+
+/* The admin panel is a working tool: no decorative edge shadow there */
+body:has(.admin-app)::after {
+  display: none;
 }
 
 @media (max-width: 640px) {
@@ -153,7 +163,7 @@ body::after {
     scroll-behavior: auto;
   }
 
-    .reveal,
+  .reveal,
   .reveal.is-visible {
     opacity: 1;
     transform: none;
@@ -166,4 +176,25 @@ body::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ========== Touch screens: no automatic zoom on form fields ========== */
+/* iPhone Safari zooms the page in when a field with text smaller than 16px is tapped, and keeps
+   that zoom after a refresh. 16px on touch devices prevents it; desktop keeps the design size.
+   (Unlayered on purpose, so it wins over the text-size utilities on the fields.) */
+@media (hover: none) and (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* iPhone Safari centres the date value and can collapse an empty date field */
+input[type="date"] {
+  min-height: 1.75rem;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
 }

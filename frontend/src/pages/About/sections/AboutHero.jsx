@@ -2,9 +2,10 @@ import BotanicalAccent from '../../../components/ui/BotanicalAccent'
 import Container from '../../../components/ui/Container'
 import ImageCard from '../../../components/ui/ImageCard'
 import { images } from '../../../data/images'
-import { restaurantInfo as restaurant } from '../../../data/restaurantInfo'
+import { useRestaurant } from '../../../context/RestaurantContext'
 
 export default function AboutHero() {
+  const restaurant = useRestaurant()
   return (
     <section aria-labelledby="about-title" className="spotlight relative -mt-20 overflow-hidden pt-26 pb-16 md:pt-30 md:pb-24">
       <BotanicalAccent className="top-24 -left-14 size-52 -rotate-12 max-lg:hidden" />

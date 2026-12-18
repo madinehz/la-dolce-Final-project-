@@ -5,9 +5,10 @@ import Reveal from '../../../components/ui/Reveal'
 import Section from '../../../components/ui/Section'
 import SectionTitle from '../../../components/ui/SectionTitle'
 import { images } from '../../../data/images'
-import { restaurantInfo as restaurant } from '../../../data/restaurantInfo'
+import { useRestaurant } from '../../../context/RestaurantContext'
 
 export default function StorySection() {
+  const restaurant = useRestaurant()
   return (
     <Section aria-labelledby="story-title" size="wide">
       <BotanicalAccent className="-right-12 bottom-6 size-64 -rotate-[30deg] max-md:hidden" />

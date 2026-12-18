@@ -1,9 +1,10 @@
 import { MapPin } from 'lucide-react'
-import { restaurantInfo as restaurant } from '../../../data/restaurantInfo'
+import { useRestaurant } from '../../../context/RestaurantContext'
 
-// ========== Stylised map card that opens Google Maps ==========
+// ========== Static map stand-in (replace with a real map embed later) ==========
 
-export default function MapCard() {
+export default function MapPlaceholder() {
+  const restaurant = useRestaurant()
   return (
     <a
       href={restaurant.address.mapUrl}

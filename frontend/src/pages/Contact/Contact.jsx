@@ -3,7 +3,8 @@ import Container from '../../components/ui/Container'
 import SectionTitle from '../../components/ui/SectionTitle'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import ContactDetails from './components/ContactDetails'
-import MapCard from './components/MapCard'
+import ContactForm from './components/ContactForm'
+import MapPlaceholder from './components/MapPlaceholder'
 import SocialLinks from './components/SocialLinks'
 
 export default function Contact() {
@@ -35,9 +36,10 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* ========== Map ========== */}
+          {/* ========== Map + form ========== */}
           <div className="animate-fade-in space-y-6 [animation-delay:200ms]">
-            <MapCard />
+            <MapPlaceholder />
+            <ContactForm />
           </div>
         </div>
       </Container>

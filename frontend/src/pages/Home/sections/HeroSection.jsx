@@ -3,29 +3,34 @@ import Button from '../../../components/ui/Button'
 import Container from '../../../components/ui/Container'
 import ImageCard from '../../../components/ui/ImageCard'
 import { images } from '../../../data/images'
-import { restaurantInfo as restaurant } from '../../../data/restaurantInfo'
+import { useRestaurant } from '../../../context/RestaurantContext'
 
-const quickInfo = [
-  {
-    icon: Clock,
-    label: 'Opening Hours',
-    value: restaurant.openingHoursSummary,
-  },
-  {
-    icon: MapPin,
-    label: 'Our Location',
-    value: restaurant.address.street,
-    href: restaurant.address.mapUrl,
-  },
-  {
-    icon: Phone,
-    label: 'Call Us',
-    value: restaurant.phone.display,
-    href: restaurant.phone.href,
-  },
-]
+function getQuickInfo(restaurant) {
+  return [
+    {
+      icon: Clock,
+      label: 'Opening Hours',
+      value: restaurant.openingHoursSummary,
+    },
+    {
+      icon: MapPin,
+      label: 'Our Location',
+      value: restaurant.address.street,
+      href: restaurant.address.mapUrl,
+    },
+    {
+      icon: Phone,
+      label: 'Call Us',
+      value: restaurant.phone.display,
+      href: restaurant.phone.href,
+    },
+  ]
+}
 
 export default function HeroSection() {
+  const restaurant = useRestaurant()
+  const quickInfo = getQuickInfo(restaurant)
+
   return (
     <section aria-labelledby="hero-title" className="spotlight -mt-20 pt-24 pb-12 md:pt-28 md:pb-16">
       <Container size="wide">
